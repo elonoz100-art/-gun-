@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שחמט נגד AI</title>
+    <link rel="icon" type="image/png" href="שחמת.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <header class="header">
+            <div class="logo" aria-label="Chess Master">
+                <img src="שחמת.png" alt="Chess Master">
+                <span>CHESS MASTER</span>
+            </div>
+            <div class="subtitle">שחמט נגד AI</div>
+        </header>
+
+        <main class="game-layout">
+
+            <section class="board-section">
+
+                <div class="player player-top">
+                    <div class="avatar">🤖</div>
+                    <div class="player-info">
+                        <strong>Stockfish</strong>
+                        <span>השחקן השחור - AI</span>
+                    </div>
+                </div>
+
+                <div class="status-box" id="status">
+                    טוען את AI...
+                </div>
+
+                <div class="board-container">
+                    <div class="coordinates coordinates-left">
+                        <span>8</span>
+                        <span>7</span>
+                        <span>6</span>
+                        <span>5</span>
+                        <span>4</span>
+                        <span>3</span>
+                        <span>2</span>
+                        <span>1</span>
+                    </div>
+
+                    <div id="chessboard" class="chessboard"></div>
+                </div>
+
+                <div class="coordinates-bottom">
+                    <span>a</span>
+                    <span>b</span>
+                    <span>c</span>
+                    <span>d</span>
+                    <span>e</span>
+                    <span>f</span>
+                    <span>g</span>
+                    <span>h</span>
+                </div>
+
+                <div class="player player-bottom">
+                    <div class="avatar">👤</div>
+                    <div class="player-info">
+                        <strong>אתה</strong>
+                        <span>השחקן הלבן</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <aside class="sidebar">
+
+                <div class="card">
+                    <h2>📊 פרטי המשחק</h2>
+
+                    <div class="info-row">
+                        <span>תור נוכחי</span>
+                        <strong id="turn">לבן - אתה</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>מצב המשחק</span>
+                        <strong>נגד AI</strong>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>♟ כלים שנאכלו</h2>
+
+                    <div class="captured-title">הכלים שלך שאכלת:</div>
+                    <div id="blackCaptured" class="captured"></div>
+
+                    <div class="captured-title">הכלים שהAI אכל:</div>
+                    <div id="whiteCaptured" class="captured"></div>
+                </div>
+
+                <div class="card">
+                    <h2>📜 היסטוריית מהלכים</h2>
+                    <div id="moveHistory" class="move-history">
+                        עדיין אין מהלכים
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button id="newGameBtn" class="new-game">
+                        משחק חדש
+                    </button>
+
+                    <button id="undoBtn" class="undo">
+                        ביטול מהלך
+                    </button>
+
+                </div>
+
+            </aside>
+
+        </main>
+
+        <footer>
+            Chess Master © 2026
+        </footer>
+
+    </div>
+
+    <div id="winModal" class="win-modal" aria-hidden="true">
+        <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+            <div class="win-icon">🏆</div>
+            <h2 id="winTitle">ניצחת!</h2>
+            <p id="winLevelText">יש לך שליטה מוחלטת על הלוח</p>
+            <div class="win-actions">
+                <button id="levelUpBtn" class="level-up">LEVEL UP</button>
+                <button id="winNewGameBtn" class="new-game">משחק חדש</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="drawModal" class="win-modal" aria-hidden="true">
+        <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="drawTitle">
+            <div class="win-icon">🤝</div>
+            <h2 id="drawTitle">תיקו!</h2>
+            <p>המשחק הסתיים בתיקו. מה תרצה לעשות?</p>
+            <div class="win-actions">
+                <button id="continueDrawBtn" class="level-up">המשך</button>
+                <button id="undoDrawBtn" class="undo">מהלך קודם</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
